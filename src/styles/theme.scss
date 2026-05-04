@@ -1,0 +1,306 @@
+/* ---- Paleta (SIGUE TU DISEÑO) ---- */
+$primary: #1E3B2E;      // Verde oscuro
+$secondary: #F6B541;    // Naranja amarillento
+$danger: #D94C3D;       // Rojo suave
+$dark: #111111;
+$light: #F5F5F5;
+
+/* Escala de grises útil */
+$gray-100: #F5F5F5;
+$gray-200: #E8E8E8;
+
+/* Tipografías sugeridas */
+$font-family-sans-serif: "Lato", "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$headings-font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+
+/* Importa Bootstrap con tus overrides */
+@import "bootstrap/scss/bootstrap";
+.Toastify__toast-container { z-index: 1080; }
+
+html, body { overflow-x: clip; }
+
+/* ancho real del scrollbar (100vw - 100%) */
+:root { --sbw: calc(100vw - 100%); }
+
+.brand-italy{ font-family: 'Cinzel', serif; font-weight: 900; letter-spacing:.04em; font-size: 24px; }
+/* Utilidades propias */
+/* --- Botón CTA: siempre texto blanco --- */
+.btn-cta{
+  background: #1f3d2b;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.btn-cta:hover,
+.btn-cta:focus {
+  background: #183323;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Si algún estilo global de <a> intenta pintar el hover, lo tumbamos */
+a.btn.btn-cta,
+a.btn.btn-cta:hover,
+a.btn.btn-cta:focus {
+  color: #fff;
+}
+
+/* “Plato” circular con sombra suave */
+.menu-plate{
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #f4f4f4 60%, #e9e9e9 100%);
+  box-shadow: 0 14px 30px rgba(0,0,0,.15);
+}
+.menu-plate img{
+  width: 78%; height: 78%;
+  object-fit: cover; border-radius: 50%;
+}
+
+/* Precio en tono dorado/naranja */
+.price{
+  color: #c97a1e;           /* ajusta si quieres */
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.hero-img { filter: drop-shadow(0 20px 28px rgba(0,0,0,.18)); }
+
+/* Contenedor de la promo */
+/* Fondo beige del bloque */
+.promo-banner{
+  background: #f7f5ef;
+}
+
+/* full-bleed sin provocar overflow */
+.full-bleed{
+  width: calc(100vw - var(--sbw));
+  margin-left: calc(50% - 50vw + var(--sbw)/2);
+  margin-right: calc(50% - 50vw + var(--sbw)/2);
+}
+
+/* si el navegador soporta dvh/dvw, úsalo (aún más robusto) */
+@supports (width: 100dvw){
+  .full-bleed{
+    width: 100dvw;
+    margin-left: calc(50% - 50dvw);
+    margin-right: calc(50% - 50dvw);
+  }
+}
+
+/* Franja verde inferior */
+.promo-bar{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 56px;
+  background: #1f3d2b;
+}
+
+/* Plato redondo con sombra */
+.promo-plate{
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  gap: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #fff 0%, #f3f3f3 60%, #e8e8e8 100%);
+  box-shadow: 0 14px 30px rgba(0,0,0,.16);
+}
+.promo-plate img{
+  width: 84%; height: 84%;
+  object-fit: cover;
+  border-radius: 50%;
+  transform: rotate(-10deg);
+}
+
+@media (min-width: 768px){
+  .promo-plates .promo-plate + .promo-plate{
+    margin-left: -25px;                /* ← ajusta el solapamiento (-20 a -40px) */
+  }
+  .promo-plates .promo-plate:last-child{
+    z-index: 2;                        /* la segunda queda por encima */
+    position: relative;
+  }
+}
+
+@media (max-width: 767.98px){
+  .promo-plate{ width: 180px; height: 180px; }
+  .promo-bar{ height: 44px; }
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+// Imagen en la página "Sobre Nosotros"
+.about-image {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+// Título "OUR MENU" en la página de inicio
+.home-menu-title {
+  letter-spacing: .02em;
+}
+
+// Subtítulo "Special offer" en la página de inicio
+.special-offer-subtitle {
+  letter-spacing: .15em;
+  color: #1E3B2E;
+}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;            /* verde WhatsApp */
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;                 /* tamaño del ícono */
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+  z-index: 1050;                   /* por encima del contenido */
+  transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
+}
+
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+  outline: none;
+}
+
+.whatsapp-fab:active {
+  transform: translateY(0);
+}
+
+/* Pequeño “halo” sutil */
+.whatsapp-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  animation: wa-pulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.45); }
+  70%  { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* Ajuste en móviles para no tapar el contenido/hud del sistema */
+@media (max-width: 576px) {
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+  }
+}
+
+/* Tarjeta de promociones con imagen pro */
+.promo-card {
+  border-radius: 14px;
+  overflow: hidden; /* recorta la imagen con el borde redondeado */
+}
+
+.promo-thumb {
+  position: relative;
+  /* Relación de aspecto uniforme para todas las imágenes */
+  aspect-ratio: 16 / 9;
+  background: #f3f3f3;
+  overflow: hidden;
+}
+
+.promo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* llena sin deformar */
+  display: block;
+  transform: scale(1.02);
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.promo-card:hover .promo-thumb img {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+/* Chip superpuesto (tag) */
+.promo-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: .35rem .6rem;
+  font-weight: 700;
+  font-size: .75rem;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+}
+
+/* Ajuste de radios coherentes con la card */
+.promo-card .card-body {
+  padding: 1rem 1rem 1.1rem;
+}
+
+/* ==== Equipo v2: avatar circular ==== */
+.team-circle {
+  border-radius: 16px;
+  transition: transform .2s ease, box-shadow .2s ease;
+  padding-top: 42px;               /* espacio para que el avatar “respire” */
+}
+.team-circle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0,0,0,.12);
+}
+
+.team-circle__avatar {
+  position: relative;
+  width: 140px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0,0,0,.15);
+  background: #eee;
+}
+@media (min-width: 992px) {
+  .team-circle__avatar { width: 160px; }
+}
+
+.team-circle__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;               /* recorte limpio, sin deformar */
+  display: block;
+  transform: scale(1.02);
+  transition: transform .25s ease, filter .25s ease;
+}
+.team-circle:hover .team-circle__avatar img {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+.team-circle__tag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  font-size: .7rem;
+  padding: .3rem .5rem;
+  border-radius: 999px;
+  backdrop-filter: blur(3px);
+}
+

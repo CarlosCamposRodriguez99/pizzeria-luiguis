@@ -1,0 +1,7 @@
+/* App.css */
+html, body, #root { height: 100%; }
+body { margin: 0; padding: 0; }
+
+/* elimina por completo esta línea:
+#root { display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; }
+*/
